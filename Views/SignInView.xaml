@@ -10,7 +10,12 @@
             Spacing="25"
             VerticalOptions="Center">
 
-            <!--  Email  -->
+            <Label
+                Margin="0,20,0,20"
+                FontSize="20"
+                Text="Sign In" />
+
+            <!--  Email Entry  -->
             <Border
                 Padding="10"
                 Stroke="#ccc"
@@ -25,7 +30,7 @@
                     TextColor="Black" />
             </Border>
 
-            <!--  Password  -->
+            <!--  Password Entry  -->
             <Border
                 Stroke="#ccc"
                 StrokeShape="RoundRectangle 8"
@@ -46,6 +51,16 @@
                 FontSize="18"
                 HeightRequest="50"
                 Text="SignIn"
+                TextColor="White" />
+
+
+            <!--  Navigate to SignUp Button  -->
+            <Button
+                Command="{Binding NavigateToSignUpCommand}"
+                CornerRadius="8"
+                FontSize="18"
+                HeightRequest="50"
+                Text="To SignUp"
                 TextColor="White" />
 
             <Label

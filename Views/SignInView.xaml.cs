@@ -4,9 +4,10 @@ namespace KasatotFireBase.Views;
 
 public partial class SignInView : ContentPage
 {
-	public SignInView()
+	public SignInView(SignInViewModel vm)
 	{
 		InitializeComponent();
-		BindingContext = new SignInViewModel();	
+		vm.Navigation = this.Navigation;
+        BindingContext = vm;	
     }
 }

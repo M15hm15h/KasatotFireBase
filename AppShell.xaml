@@ -7,7 +7,7 @@
     Title="KasatotFireBase">
 
     <ShellContent
-        Title="Dashboard"
+        Title="Home"
         ContentTemplate="{DataTemplate pages:MainPage}"
         Route="MainPage" />
 

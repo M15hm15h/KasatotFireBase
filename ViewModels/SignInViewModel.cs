@@ -1,7 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using KasatotFireBase.Service;
-using KasatotFireBase.Service.FireBase;
+using KasatotFireBase.Service.DBService;
+using KasatotFireBase.Views;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,7 +13,8 @@ namespace KasatotFireBase.ViewModels
 {
     public partial class SignInViewModel : ObservableObject
     {
-        private FirebaseAuthService _authService;
+        private IAuthService _authService;
+        private Page _signUpPage;
         [ObservableProperty]
         private string _userEmail;
         [ObservableProperty]
@@ -21,6 +23,20 @@ namespace KasatotFireBase.ViewModels
         private string _errorMessage;
         [ObservableProperty]
         private bool _isBusy;
+
+        public INavigation Navigation { get; set; }
+
+        public SignInViewModel(IAuthService authService, SignUpView signUpPage)
+        {
+            _signUpPage = signUpPage;
+            _authService = authService; //Injection from DIC Container, new FirebaseAuthService(new LogService());
+
+            //Debug Mode
+            UserEmail = "michael5@yahoo.com";
+            UserPassword = "123456";
+        }
+
+
         [RelayCommand]
         private async Task SignIn()
         {
@@ -40,11 +56,20 @@ namespace KasatotFireBase.ViewModels
             }
         }
 
-        public SignInViewModel()
+        [RelayCommand]
+        private async Task NavigateToSignUp()
         {
-            _authService = new FirebaseAuthService(new LogService());
-
-
+            //Application.Current!.Windows[0].Page = _signUpPage;
+            try
+            {
+                await Navigation!.PushAsync(_signUpPage);
+            }
+            catch (Exception ex)
+            {
+                var message = ex.Message;
+            }
         }
+
+
     }
 }
